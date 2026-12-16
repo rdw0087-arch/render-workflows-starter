@@ -1,0 +1,23 @@
+# Render Blueprint — workflow service for the Render Workflows starter.
+# Shape follows the render-workflows skill (render-oss/skills), section
+# "Deploy with a Blueprint (preferred)": a workflow service requires
+# type, name, runtime, region, startCommand, plus buildCommand and repo.
+# Do NOT set a service-level `plan` on a workflow — task compute is
+# configured in code, not on the service.
+services:
+  - type: workflow
+    name: research-agent-starter
+    runtime: python
+    region: oregon
+    repo: https://github.com/rdw0087-arch/render-workflows-starter
+    branch: main
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    envVars:
+      # Used by SDK clients (client.py) to trigger runs from outside
+      # Render. sync: false = no value in the repo; supply it in the
+      # Dashboard at apply time or later on the service's Environment
+      # page. Manually triggering runs from the Dashboard itself does
+      # not need this key.
+      - key: RENDER_API_KEY
+        sync: false
